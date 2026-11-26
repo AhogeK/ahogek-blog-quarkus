@@ -1,5 +1,6 @@
 plugins {
     java
+    id("io.github.ben-manes.versions") version "0.67.0"
     id("io.quarkus")
 }
 
@@ -8,9 +9,9 @@ repositories {
     mavenLocal()
 }
 
-val quarkusPlatformGroupId: String by project
-val quarkusPlatformArtifactId: String by project
-val quarkusPlatformVersion: String by project
+val quarkusPlatformGroupId: String = providers.gradleProperty("quarkusPlatformGroupId").get()
+val quarkusPlatformArtifactId: String = providers.gradleProperty("quarkusPlatformArtifactId").get()
+val quarkusPlatformVersion: String = providers.gradleProperty("quarkusPlatformVersion").get()
 
 dependencies {
     implementation(enforcedPlatform("${quarkusPlatformGroupId}:${quarkusPlatformArtifactId}:${quarkusPlatformVersion}"))
@@ -25,15 +26,16 @@ dependencies {
 }
 
 configurations.all {
-    resolutionStrategy.force("org.apache.commons:commons-lang3:3.20.0")
+    resolutionStrategy.force("org.apache.commons:commons-lang3:3.22.0")
 }
 
 group = "com.ahogek"
-version = "1.0.0-SNAPSHOT"
+version = "1.1.0-SNAPSHOT"
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }
 
 tasks.withType<Test> {
